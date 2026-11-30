@@ -1,0 +1,87 @@
+generator client {
+  provider        = "prisma-client-js"
+  binaryTargets   = ["native", "rhel-openssl-3.0.x", "linux-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("LUXURAA_DATABASE_URL")
+  directUrl = env("LUXURAA_DIRECT_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String // bcrypt-hashed
+  name      String?
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  logoUrl     String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products     Product[]
+  subcategories Subcategory[]
+}
+
+model Subcategory {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  categoryId  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  products    Product[]
+
+  @@unique([categoryId, name])
+}
+
+model Product {
+  id             String    @id @default(cuid())
+  name           String
+  slug           String    @unique
+  brandId        String
+  categoryId     String
+  subcategoryId String?
+  additionalCategories String @default("[]") // JSON: string[] of category slugs
+  additionalSubcategories String @default("[]") // JSON: string[] of subcategory slugs
+  gender         String    @default("unisex") // "men", "women", "unisex"
+  description    String?
+  price            Float    // Normal box price
+  compareAtPrice   Float?
+  originalBoxPrice Float?   // Original box price (if different from normal)
+  images         String    @default("[]") // JSON: string[] of image URLs
+  sizes          String    @default("[]") // JSON: string[] e.g. ["S","M","L"]
+  colors         String    @default("[]") // JSON: {name:string, hex:string}[]
+  tags           String    @default("[]") // JSON: string[]
+  isFeatured     Boolean   @default(false)
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  brand          Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  category       Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subcategory    Subcategory? @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+
+  @@index([brandId, categoryId])
+  @@index([isFeatured])
+  @@index([isActive])
+  @@index([gender])
+  @@index([subcategoryId])
+}

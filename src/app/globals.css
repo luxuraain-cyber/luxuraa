@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Dark-luxe palette applied as the default (root) since we hardcode .dark on <html> */
+  --background: #0A0A0B;
+  --foreground: #F5F1E8;
+  --card: #111113;
+  --card-foreground: #F5F1E8;
+  --popover: #111113;
+  --popover-foreground: #F5F1E8;
+  --primary: #C9A961;
+  --primary-foreground: #0A0A0B;
+  --secondary: #1F1F23;
+  --secondary-foreground: #F5F1E8;
+  --muted: #1F1F23;
+  --muted-foreground: #8A8580;
+  --accent: #C9A961;
+  --accent-foreground: #0A0A0B;
+  --destructive: #B23A48;
+  --border: #1F1F23;
+  --input: #1F1F23;
+  --ring: #C9A961;
+  --chart-1: #C9A961;
+  --chart-2: #8A8580;
+  --chart-3: #5C3A21;
+  --chart-4: #D4C5A0;
+  --chart-5: #2A2A2E;
+  --sidebar: #0D0D0F;
+  --sidebar-foreground: #F5F1E8;
+  --sidebar-primary: #C9A961;
+  --sidebar-primary-foreground: #0A0A0B;
+  --sidebar-accent: #1F1F23;
+  --sidebar-accent-foreground: #F5F1E8;
+  --sidebar-border: #1F1F23;
+  --sidebar-ring: #C9A961;
+}
+
+.dark {
+  /* Same dark-luxe palette for .dark variant (html has className="dark") */
+  --background: #0A0A0B;
+  --foreground: #F5F1E8;
+  --card: #111113;
+  --card-foreground: #F5F1E8;
+  --popover: #111113;
+  --popover-foreground: #F5F1E8;
+  --primary: #C9A961;
+  --primary-foreground: #0A0A0B;
+  --secondary: #1F1F23;
+  --secondary-foreground: #F5F1E8;
+  --muted: #1F1F23;
+  --muted-foreground: #8A8580;
+  --accent: #C9A961;
+  --accent-foreground: #0A0A0B;
+  --destructive: #B23A48;
+  --border: #1F1F23;
+  --input: #1F1F23;
+  --ring: #C9A961;
+  --chart-1: #C9A961;
+  --chart-2: #8A8580;
+  --chart-3: #5C3A21;
+  --chart-4: #D4C5A0;
+  --chart-5: #2A2A2E;
+  --sidebar: #0D0D0F;
+  --sidebar-foreground: #F5F1E8;
+  --sidebar-primary: #C9A961;
+  --sidebar-primary-foreground: #0A0A0B;
+  --sidebar-accent: #1F1F23;
+  --sidebar-accent-foreground: #F5F1E8;
+  --sidebar-border: #1F1F23;
+  --sidebar-ring: #C9A961;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+/* Custom scrollbar for long lists */
+.lux-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.lux-scroll::-webkit-scrollbar-track {
+  background: #0A0A0B;
+}
+.lux-scroll::-webkit-scrollbar-thumb {
+  background: #2A2A2E;
+  border-radius: 4px;
+}
+.lux-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C9A961;
+}
+
+/* Gold hover glow */
+.gold-glow {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.gold-glow:hover {
+  box-shadow: 0 0 24px -4px rgba(201, 169, 97, 0.35);
+  border-color: rgba(201, 169, 97, 0.6);
+}
